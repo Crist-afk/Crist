@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SIPNOTUL</title>
+    <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="header-left">
+                <a href="/" class="logo">
+                    <img src="./assets/logo.png" alt="SIPNOTUL Logo" height="32">
+                </a>
+                <nav class="main-nav">
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                    <a href="manage.html">Kelola Notulen</a>
+                    <a href="#meetings">Rapat</a>
+                </nav>
+            </div>
+            
+            <div class="header-controls">
+                <button id="themeToggle" class="btn small">
+                    <i class="icon">🌙</i>
+                </button>
+                <button id="newNoteBtn" class="btn primary small">Buat Notulen</button>
+                <div class="user-menu">
+                    <button id="userMenuBtn" class="btn ghost">
+                        <img id="userAvatar" class="avatar small" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTIiIGN5PSI4IiByPSI0IiBmaWxsPSIjOWNhM2FmIi8+CjxwYXRoIGQ9Ik0yMCAyMXYtMmE0IDQgMCAwMC00LTRINmE0IDQgMCAwMC00IDR2MnoiIGZpbGw9IiM5Y2EzYWYiLz4KPC9zdmc+" alt="">
+                        <span id="userName">...</span>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="account.html">Pengaturan</a>
+                        <button id="logoutBtn" class="btn text-danger">Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dashboard-grid">
+        <!-- Stats Section -->
+        <div class="stats-grid">
+            <div class="stat-card card">
+                <h4>Total Notulen</h4>
+                <div class="stat-value" id="totalNotes">0</div>
+            </div>
+            <div class="stat-card card">
+                <h4>Rapat Minggu Ini</h4>
+                <div class="stat-value" id="weeklyMeetings">0</div>
+            </div>
+            <div class="stat-card card">
+                <h4>Tugas Pending</h4>
+                <div class="stat-value" id="pendingTasks">0</div>
+            </div>
+        </div>
+
+        <!-- Recent Notes -->
+        <section class="content-section card">
+            <div class="section-header">
+                <h2>Notulen Terbaru</h2>
+                <a href="manage.html" class="btn small">Lihat Semua</a>
+            </div>
+            <div id="recentNotes" class="notes-grid">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="content-section card">
+            <div class="section-header">
+                <h2>Aksi Cepat</h2>
+            </div>
+            <div class="quick-actions">
+                <button id="newNoteBtn2" class="btn primary">Buat Notulen Baru</button>
+                <button id="viewAllBtn" class="btn">Lihat Semua Notulen</button>
+            </div>
+        </section>
+
+        <!-- Upcoming Meetings -->
+        <section class="content-section card">
+            <div class="section-header">
+                <h2>Rapat Mendatang</h2>
+                <a href="#calendar" class="btn small">Kalender</a>
+            </div>
+            <div id="upcomingMeetings" class="meetings-list">
+                <!-- Injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast & Modal components -->
+    <div id="toasts" class="toasts" aria-live="assertive"></div>
+    <div id="modal" class="modal" aria-hidden="true"></div>
+
+    <script type="module" src="./src/auth.js"></script>
+    <script type="module" src="./src/dashboard.js"></script>
+</body>
+</html>
